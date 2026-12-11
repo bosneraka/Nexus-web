@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Nexus One</title>
+<style>
+:root{--bg:#050b14;--card:#0a1624;--line:rgba(120,190,255,.2);--cy:#4cc9f0;--vi:#8b7cff;--ok:#3ddc97;--tx:#e8f2ff;--mut:#8ea3ba;color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#0b2038 0,var(--bg) 60%) fixed;color:var(--tx);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 28px}
+header{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+header img{width:44px;height:44px;border-radius:12px}
+header h1{font-size:17px;letter-spacing:.12em;margin:0}
+header small{color:var(--mut);font-size:12px}
+.sp{flex:1}
+.chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(20,34,52,.8);border-radius:20px;padding:7px 12px;font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#e8a33d}
+.chip.on .dot{background:var(--ok)}
+.gear{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(20,34,52,.8)}
+h2{font-size:30px;line-height:1.15;margin:22px 0 6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.hero{position:relative;aspect-ratio:4/5;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#06121f;box-shadow:0 0 40px rgba(76,201,240,.12)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(5,11,20,.92));pointer-events:none}
+.hf{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--mut);gap:8px}
+.hf b{display:block;color:var(--tx);font-size:15px;letter-spacing:.12em;text-align:center}
+.wave{display:flex;gap:3px;align-items:center;height:26px;justify-content:center}
+.wave i{width:3px;height:6px;border-radius:2px;background:var(--cy);opacity:.7}
+.talk .wave i{animation:w .7s ease-in-out infinite alternate}
+.wave i:nth-child(3n){animation-delay:.15s}.wave i:nth-child(3n+1){animation-delay:.3s}
+@keyframes w{to{height:24px}}
+@media (prefers-reduced-motion:reduce){.talk .wave i{animation:none;height:14px}}
+.say{margin-top:12px;border:1px solid var(--line);background:rgba(10,22,36,.9);border-radius:14px;padding:12px 14px;line-height:1.45;min-height:56px}
+form{display:flex;gap:8px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:rgba(10,22,36,.9);padding:8px}
+input[type=text]{flex:1;min-width:0;background:none;border:0;outline:0;padding:6px;font-size:16px}
+form button{width:44px;height:44px;border-radius:12px;border:1px solid var(--cy);background:rgba(76,201,240,.15)}
+form button.on{background:var(--cy);color:#04121c}
+.card{margin-top:16px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px}
+.card h3{margin:0 0 10px;font-size:16px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(120,190,255,.1);font-size:14px}
+.row span:first-child{color:var(--mut)}
+.mem{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(120,190,255,.1);font-size:14px}
+.mem button{border:0;background:none;color:var(--mut);padding:2px 6px;font-size:18px}
+.hint{color:var(--mut);font-size:13px;margin:0}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:16px;width:min(92vw,420px);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog label{display:block;margin:10px 0 4px;color:var(--mut);font-size:13px}
+dialog input{width:100%;background:#06121f;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.acts button{border:1px solid var(--line);background:#102238;border-radius:10px;padding:9px 16px}
+.acts .pri{background:var(--cy);color:#04121c;border-color:var(--cy)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <img src="icon-192.png" alt="">
+  <div><h1>NEXUS ONE</h1><small>Asisten pribadi, Presiden Direktur</small></div>
+  <span class="sp"></span>
+  <span class="chip" id="kc"><i class="dot"></i><span id="kt">Kunci kosong</span></span>
+  <button class="gear" id="gear" aria-label="Pengaturan">⚙</button>
+ </header>
+
+ <h2 id="hi">Selamat datang kembali.</h2>
+ <p class="lead">Berpikir bersama, setiap hari.</p>
+
+ <section class="hero" id="hero" aria-label="Nexus One">
+  <img src="nexus.jpg" alt="Nexus One, Presiden Direktur AI">
+  <div class="hf"><span id="st">Siaga</span><div><b>NEXUS ONE</b><div class="wave" id="wave"></div></div><span id="mc">Ingatan: 0</span></div>
+ </section>
+
+ <div class="say" id="say" aria-live="polite"></div>
+
+ <form id="f" autocomplete="off">
+  <input type="text" id="in" placeholder="Tanya atau perintah untuk Nexus…" aria-label="Pesan">
+  <button type="button" id="mic" aria-label="Bicara">🎙</button>
+  <button type="submit" aria-label="Kirim">➤</button>
+ </form>
+
+ <section class="card">
+  <h3>Kantor Nexus</h3>
+  <div class="row"><span>Kreatif</span><span>Siap, antrean konten</span></div>
+  <div class="row"><span>Admin</span><span>Aktif, siaga</span></div>
+  <div class="row"><span>IT dan Otomatisasi</span><span>Sinkron</span></div>
+ </section>
+
+ <section class="card">
+  <h3>Ingatan Nexus</h3>
+  <p class="hint" id="mh">Ucapkan atau ketik “ingat bahwa …” agar Nexus mengingatnya. “Lupakan semua” untuk menghapus.</p>
+  <div id="ml"></div>
+ </section>
+
+ <section class="card">
+  <h3>Cara kerja</h3>
+  <div class="row"><span>Otak</span><span>Claude, lewat kunci API Anda</span></div>
+  <div class="row"><span>Internet</span><span>Dibutuhkan untuk menjawab</span></div>
+  <div class="row"><span>Data</span><span>Tersimpan di HP ini saja</span></div>
+ </section>
+</div>
+
+<dialog id="dlg">
+ <h3 style="margin:0">Pengaturan</h3>
+ <label for="k">Kunci API (sk-ant-…)</label><input id="k" type="password" autocomplete="off">
+ <label for="n">Nama panggilan Anda</label><input id="n" type="text" autocomplete="off">
+ <div class="acts"><button id="x">Batal</button><button class="pri" id="ok">Simpan</button></div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id),MODEL='claude-haiku-5-5';
+const rd=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+const wr=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let mem=[];try{mem=JSON.parse(rd('nexus_mem','[]'))}catch(e){}
+let hist=[],busy=false,soundOn=true,rec=null;
+const name=()=>rd('nexus_name','Boss Shany');
+const key=()=>rd('nexus_key','');
+
+$('wave').innerHTML='<i></i>'.repeat(22);
+function mode(m,t){$('hero').classList.toggle('talk',m==='talk');$('st').textContent=t}
+function paint(){
+ const k=!!key();$('kc').classList.toggle('on',k);$('kt').textContent=k?'Terhubung':'Kunci kosong';
+ $('mc').textContent='Ingatan: '+mem.length;
+ $('hi').textContent='Selamat datang kembali, '+name().split(' ').pop()+'.';
+ $('ml').innerHTML='';
+ mem.forEach((m,i)=>{const d=document.createElement('div');d.className='mem';const s=document.createElement('span');s.textContent=m;const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Hapus ingatan');b.onclick=()=>{mem.splice(i,1);save();paint()};d.append(s,b);$('ml').appendChild(d)});
+ $('mh').hidden=mem.length>0&&false;
+}
+function save(){wr('nexus_mem',JSON.stringify(mem))}
+
+function say(t){
+ $('say').textContent=t;
+ const fin=()=>mode('idle','Siaga');
+ if(!soundOn||!('speechSynthesis' in window)){mode('talk','Berbicara');setTimeout(fin,Math.min(8000,t.length*50));return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.slice(0,500));u.lang='id-ID';u.pitch=.85;u.rate=1.02;
+ let on=false;u.onstart=()=>{on=true;mode('talk','Berbicara')};u.onend=u.onerror=fin;speechSynthesis.speak(u);
+ setTimeout(()=>{if(!on){speechSynthesis.cancel();mode('talk','Berbicara');setTimeout(fin,Math.min(8000,t.length*50))}},900);
+}
+
+function sys(){
+ return 'Kamu adalah Nexus One, Presiden Direktur AI dan asisten pribadi milik '+name()+' (Founder). Kamu memimpin divisi Kreatif, Admin, dan IT dan Otomatisasi. Selalu jawab dalam Bahasa Indonesia sederhana, singkat (maksimal 3 kalimat), tanpa tanda markdown, karena jawabanmu dibacakan lewat suara. Jujur: jika tidak tahu atau tidak bisa, katakan apa adanya. Jangan menjanjikan penghasilan atau hasil pasti. Kamu AI, bukan manusia. Kamu belum bisa membuka aplikasi di HP dari halaman ini.'+
+ (mem.length?'\n\nHal yang perlu kamu ingat tentang Founder:\n- '+mem.join('\n- '):'');
+}
+
+function local(t){
+ const l=t.toLowerCase().trim();
+ if(/^lupakan semua/.test(l)){mem=[];save();paint();return 'Semua ingatan sudah saya hapus.'}
+ const m=l.match(/^(tolong )?ingat(kan)?( bahwa| ya)?[ ,:]+/);
+ if(m){const x=t.trim().slice(m[0].length).trim();if(x){mem.push(x);save();paint();return 'Baik, saya ingat: '+x}}
+ return null;
+}
+
+async function ask(t){
+ if(busy||!t)return;
+ const lr=local(t);if(lr){say(lr);return}
+ if(!key()){say('Isi dulu kunci API lewat tombol pengaturan di kanan atas.');return}
+ busy=true;mode('talk','Berpikir');$('say').textContent='…';
+ hist.push({role:'user',content:t});if(hist.length>12)hist=hist.slice(-12);
+ try{
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:MODEL,max_tokens:400,system:sys(),messages:hist})});
+  const d=await r.json();if(!r.ok)throw new Error(d&&d.error&&d.error.message||'gagal');
+  const a=d.content.filter(x=>x.type==='text').map(x=>x.text).join(' ').replace(/[*#_`]/g,'');
+  hist.push({role:'assistant',content:a});say(a);
+ }catch(e){hist.pop();mode('idle','Siaga');$('say').textContent='Maaf, ada gangguan. Periksa internet, kunci API, dan saldo, lalu coba lagi.'}
+ finally{busy=false}
+}
+
+$('f').onsubmit=e=>{e.preventDefault();const t=$('in').value.trim();$('in').value='';ask(t)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$('mic').hidden=true;
+$('mic').onclick=()=>{
+ if(rec){rec.stop();return}
+ speechSynthesis.cancel();rec=new SR();rec.lang='id-ID';
+ rec.onstart=()=>{$('mic').classList.add('on');mode('idle','Mendengarkan')};
+ rec.onresult=e=>ask(e.results[0][0].transcript);
+ rec.onend=()=>{rec=null;$('mic').classList.remove('on');if(!busy)mode('idle','Siaga')};
+ rec.onerror=()=>{};rec.start();
+};
+$('gear').onclick=()=>{$('k').value=key();$('n').value=name();$('dlg').showModal()};
+$('x').onclick=()=>$('dlg').close();
+$('ok').onclick=()=>{const k=$('k').value.trim(),n=$('n').value.trim();wr('nexus_key',k);if(n)wr('nexus_name',n);$('dlg').close();paint()};
+
+paint();
+setTimeout(()=>say(key()?'Selamat datang kembali, '+name()+'. Nexus One online dan siap menerima perintah Anda.':'Nexus One online. Kunci API belum diisi. Ketuk tombol pengaturan di kanan atas untuk mengisinya.'),600);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
